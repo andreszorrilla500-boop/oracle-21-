@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oracle 21 — 21 Questions Mind Reader</title>
+  <meta name="description" content="Play Oracle 21, a free 21 Questions mind-reading game powered by Bayesian probability. Think of an animal, food, object, or natural wonder and see if it guesses right." />
+  <!--
+    STEP 1 FOR REAL ADSENSE ADS:
+    After Google AdSense approves your custom domain, uncomment the line below
+    and replace ca-pub-XXXXXXXXXXXXXXXX with your real Publisher ID.
+  -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
@@ -53,16 +60,8 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .ad-slot {
-      border: 1.5px dashed rgba(250, 204, 21, 0.55);
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(250, 204, 21, 0.04),
-        rgba(250, 204, 21, 0.04) 10px,
-        rgba(15, 23, 42, 0.5) 10px,
-        rgba(15, 23, 42, 0.5) 20px
-      );
-    }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .chev { transform: rotate(180deg); }
     .btn-answer {
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -98,11 +97,6 @@
         <span>Brain: <strong id="stat-brain" class="text-violet-400">0</strong></span>
       </div>
 
-      <button id="btn-ads-toggle" title="Toggle AdSense placement preview" class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-amber-400/60 hover:text-amber-300 transition-colors flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-slate-500" id="ads-dot"></span>
-        <span>Ad Preview</span>
-      </button>
-
       <button id="btn-sound" title="Toggle sound effects" aria-label="Toggle sound effects" class="w-8 h-8 rounded-full border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:border-slate-500 transition-colors flex items-center justify-center">
         <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -118,13 +112,21 @@
     </div>
   </header>
 
-  <!-- Optional Top Ad Slot Preview -->
-  <div id="ad-top" class="hidden w-full max-w-3xl mx-auto px-4 pt-2">
-    <div class="ad-slot rounded-xl px-4 py-3 text-center">
-      <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">AdSense Placement Preview — Top Banner (728×90 / Mobile 320×50)</div>
-      <div class="text-xs text-slate-400 mt-0.5">High visibility without pushing the game card too far down.</div>
-    </div>
+  <!--
+    STEP 2A FOR REAL ADSENSE ADS (Top Banner — 728x90 / Mobile 320x50):
+    Uncomment the block below and replace YOUR_PUBLISHER_ID and YOUR_TOP_SLOT_ID.
+  -->
+  <!--
+  <div class="w-full max-w-3xl mx-auto px-4 pt-2 text-center">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="YOUR_TOP_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  -->
 
   <!-- Main Content -->
   <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-5 flex flex-col justify-center">
@@ -350,15 +352,101 @@
     </section>
   </main>
 
-  <!-- Optional Bottom Ad Slot Preview -->
-  <div id="ad-bottom" class="hidden w-full max-w-3xl mx-auto px-4 pb-4">
-    <div class="ad-slot rounded-xl px-4 py-4 text-center">
-      <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">AdSense Placement Preview — Bottom Responsive Display Unit</div>
-      <div class="text-xs text-slate-400 mt-0.5">Ideal spot below the game loop so players finish rounds cleanly with minimal bounce rate.</div>
-    </div>
+  <!--
+    STEP 2B FOR REAL ADSENSE ADS (Bottom Responsive Banner):
+    Uncomment the block below and replace YOUR_PUBLISHER_ID and YOUR_BOTTOM_SLOT_ID.
+  -->
+  <!--
+  <div class="w-full max-w-3xl mx-auto px-4 pb-4 text-center">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="YOUR_BOTTOM_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  -->
 
-  <footer class="w-full max-w-4xl mx-auto px-4 pb-4 pt-1 text-center text-[11px] text-slate-500">
+  <!-- Editorial Info, FAQ & Privacy (AdSense-ready content) -->
+  <section aria-label="About Oracle 21" class="w-full max-w-2xl mx-auto px-4 pt-6 pb-8 space-y-6">
+    <!-- How It Works -->
+    <div id="how-it-works" class="glass-card rounded-2xl p-6">
+      <h2 class="text-lg font-bold text-white mb-2">How to Play &amp; How It Works</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Think secretly of any animal, food or drink, everyday object, piece of tech, or natural wonder—then choose a category (or leave it on <strong class="text-white">Everything</strong>) and tap <strong class="text-white">Read My Mind</strong>. Answer each question honestly using <strong class="text-white">Yes</strong>, <strong class="text-white">Probably Yes</strong>, <strong class="text-white">I Don't Know</strong>, <strong class="text-white">Probably No</strong>, or <strong class="text-white">No</strong> (or keys <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 text-xs">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 text-xs">5</kbd>).
+      </p>
+      <p class="text-sm text-slate-400 leading-relaxed mt-3">
+        Under the hood, Oracle 21 doesn't follow a rigid flowchart. Every candidate starts with equal probability. After each answer, a Bayesian likelihood filter updates how well every item matches your clues—so even a single unsure or accidental answer won't ruin the round. At every step, the game picks the unasked question that splits the remaining probability mass closest to 50/50, cutting the search space as fast as possible.
+      </p>
+    </div>
+
+    <!-- FAQ -->
+    <div id="faq" class="glass-card rounded-2xl p-6">
+      <h2 class="text-lg font-bold text-white mb-3">Frequently Asked Questions</h2>
+      <div class="divide-y divide-slate-800/80 text-sm">
+        <details class="py-3 group" open>
+          <summary class="flex items-center justify-between cursor-pointer font-medium text-slate-100 list-none">
+            <span>What kinds of things can Oracle 21 guess?</span>
+            <svg class="chev w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-slate-400 leading-relaxed">
+            Out of the box, Oracle 21 knows 68 popular items across four categories: Animals (like dolphins, eagles, and octopuses), Food &amp; Drink (pizza, sushi, coffee), Objects &amp; Tech (smartphones, bicycles, guitars), and Nature &amp; Space (the Sun, volcanoes, rainbows). If you need inspiration, tap <em>Need an idea?</em> on the start screen.
+          </p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-medium text-slate-100 list-none">
+            <span>What happens if I stump the game?</span>
+            <svg class="chev w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-slate-400 leading-relaxed">
+            You can teach Oracle 21 what you were thinking of! It saves the item name, category, emoji, and clue vector generated from your answers right in your browser so it can guess it correctly next time you play.
+          </p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-medium text-slate-100 list-none">
+            <span>Does Oracle 21 cost anything to play?</span>
+            <svg class="chev w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-slate-400 leading-relaxed">
+            No—Oracle 21 is completely free to play with no account or download required. It runs directly in your browser on desktop, tablet, and mobile.
+          </p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-medium text-slate-100 list-none">
+            <span>What if I accidentally click the wrong answer?</span>
+            <svg class="chev w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-slate-400 leading-relaxed">
+            Tap the <strong>Undo</strong> button below the answers (or press Backspace) to step back one question and restore the previous probabilities.
+          </p>
+        </details>
+      </div>
+    </div>
+
+    <!-- Privacy Policy -->
+    <div id="privacy" class="glass-card rounded-2xl p-6">
+      <h2 class="text-lg font-bold text-white mb-2">About &amp; Privacy Policy</h2>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        Oracle 21 is a free browser-based guessing game. Your win/loss stats and any custom items you teach the game are stored exclusively in your own browser using <code class="text-slate-300">localStorage</code> and are not sent to any server by this app. You can clear them anytime through your browser's site data settings.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-3">
+        <strong class="text-slate-200">Advertising &amp; Cookies:</strong> When third-party advertising (such as Google AdSense) is enabled on this site, ad partners may use cookies or similar identifiers to serve ads based on a visitor's prior visits to this or other websites. Visitors may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline">Google Ad Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline">aboutads.info</a>.
+      </p>
+      <!-- Before applying to AdSense, optionally add your contact email right below: -->
+      <!-- <p class="text-xs text-slate-400 mt-3">Questions? Contact <a href="mailto:you@yourdomain.com" class="text-cyan-400 underline">you@yourdomain.com</a>.</p> -->
+    </div>
+  </section>
+
+  <footer class="w-full max-w-4xl mx-auto px-4 pb-6 pt-1 text-center text-[11px] text-slate-500">
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mb-2">
+      <a href="#how-it-works" class="hover:text-slate-300 transition-colors">How It Works</a>
+      <a href="#faq" class="hover:text-slate-300 transition-colors">FAQ</a>
+      <a href="#privacy" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+    </div>
     Bayesian entropy engine · Custom learned items saved locally in your browser · Zero backend required
   </footer>
 
@@ -510,7 +598,6 @@
     let customItems = loadJSON(STORAGE_CUSTOM, []);
     let stats = loadJSON(STORAGE_STATS, { played: 0, wins: 0 });
     let soundEnabled = true;
-    let adsPreviewOn = false;
     let selectedCategory = 'Everything';
 
     let game = {
@@ -963,16 +1050,6 @@
       soundEnabled = !soundEnabled;
       $('icon-sound-on').classList.toggle('hidden', !soundEnabled);
       $('icon-sound-off').classList.toggle('hidden', soundEnabled);
-    });
-
-    $('btn-ads-toggle').addEventListener('click', () => {
-      adsPreviewOn = !adsPreviewOn;
-      $('ad-top').classList.toggle('hidden', !adsPreviewOn);
-      $('ad-bottom').classList.toggle('hidden', !adsPreviewOn);
-      $('ads-dot').className = adsPreviewOn
-        ? 'w-2 h-2 rounded-full bg-amber-400'
-        : 'w-2 h-2 rounded-full bg-slate-500';
-      showToast(adsPreviewOn ? 'AdSense banner slots visible' : 'AdSense preview hidden');
     });
 
     document.querySelectorAll('[data-answer]').forEach(btn => {
